@@ -1,72 +1,82 @@
-<!doctype html>
-<html>
-    <head>
-        <title>Noisyfocks's art</title>
+<html> 
 <style>
            @font-face {
             font-family: 'VHS';
-            src: url(imgs/VCR_OSD_MONO_1.001.ttf); format:('ttf');
+            src: url(imgs/utillity/VCR_OSD_MONO_1.001.ttf); format:('ttf');
             font-weight: normal;
            }
-           
-           :root {
+:root {
                --bg-color: #000000;
-               --text-color: whitesmoke;
-               --link-color: #a0a0ff;
+               --text-color: #ffffff;
+               --link-color: #f87326;
                --border-color: #333333;
            }
-           
-            body{
+body{
                 background-color: var(--bg-color);
-                margin: 0;
-                padding: 100px;
-                min-height: 50vh;
+                padding: 0;
+                min-height: 50px;
             }
-            
-            img{
+.logo{
+                width: 300px;
+                margin-left: auto;
+                margin-right: auto;
+                padding-top: 5px;
+            }
+img{
                 width: 500px;
-                text-align: center;
                 margin-left: auto;
                 margin-right: auto;
             }
-            img.logo-only{
-                width: 100px;
-                text-align: center;
+.backimg{
+                width: 50px;
                 margin-left: auto;
                 margin-right: auto;
+                padding-bottom: 50px;
             }
-            img.center-img{
-                display: block;
-                margin-left: auto;
-                margin-right: auto;
-            }
-            p{
+p{
                 font-weight: lighter;
                 font-size: 30px;
                 text-align: center;
                 font-family: 'VHS', monospace;
                 color: var(--text-color);
             }
-            .info{
+.info{
                 font-weight: lighter;
                 font-size: 25px;
                 text-align: center;
                 font-family: 'VHS', monospace;
                 color: var(--text-color);
             }
-            
-             h1{
+h1{
                 text-align: center;
                 font-family: 'VHS', monospace;
                 font-size: 70px;
                 color: var(--text-color);
                 margin-top: 10px;
-                margin-bottom: 5x;
+                margin-bottom: 10x;
+                border-bottom: none
             }
-            
-            footer {
+h2{
+                text-align: left;
+                font-family: 'VHS', monospace;
+                font-size: 35px;
+                color: var(--text-color);
+                margin-top: 0px;
+                margin-bottom: 0x;
+                border-bottom: none
+            }
+h3{
                 text-align: center;
-                margin-top: 10px;
+                font-family: 'VHS', monospace;
+                font-size: 20px;
+                color: var(--text-color);
+                margin-top: 0px;
+                margin-bottom: 0x;
+                border-bottom: none
+            }
+footer {
+                text-align: center;
+                margin-top: auto;
                 padding-top: 10px;
                 border-top: 3px solid var(--border-color);
                 font-family: 'VHS', monospace;
@@ -74,31 +84,101 @@
                 color: var(--text-color);
                 opacity: 0.8;
             }
-            a {
+a {
                 color: var(--link-color);
                 text-decoration: none;
             }
-             .backimg{
-                width: 100px;
-                text-align: right;
-                margin-left: auto;
-                margin-right: auto;
+figure {
+                text-align: center;
+                margin: 0;
             }
-        </style>
-    </head>
-    <a href="index.html">
-    <img src="imgs/arrow.png" alt="Go to Main Page" class="backimg">
-    </a>
-    <body>
-        <img src="imgs/logo.png" class="center-img" class="logo-only">
-        <h1>Art</h1>
-        <img src="imgs/pic1.png" alt="she is the painkiller..." class="center-img">
-        <img src="imgs/pic2.png" alt="it's helloween... tonight!"class="center-img">
-        <hr>
-        <h1>Photos</h1>
-        <p>to be implemented</p>
-    </body>
-    <footer>
-            <p>@noisyfocks 2026</p>
-     </footer>
+figcaption 
+            {
+                font-size: 20px;
+                color: #ffffff;
+                font-family: 'VHS', monospace;
+                color: var(--text-color);
+            }
+.carousel {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory; 
+                scroll-behavior: smooth;       
+                scrollbar-width: none;         
+            }
+.slide {
+                flex: 0 0 100%;               
+                scroll-snap-align: start;     
+                height: var(--img);
+                background: #000000;
+                display: grid;
+                place-items: center;
+            }
+nav {
+                display: flex;
+                justify-content: center;
+                font-family: 'VHS', monospace;
+                font-size: 25px;
+            }
+</style>
+     
+<head>
+<title>Noisyfocks's Media</title>
+<a href="index.html"><img src="imgs/utillity/arrow.png" alt="Go to Main Page" class="backimg"></a>
+<img src="imgs/utillity/logo.png" class="logo">
+</head>
+
+<body>
+<h1>Media</h1>
+<h2>Art</h2>
+<div class="carousel">
+<div class="slide" id="slide-1">
+<figure>
+<img src="imgs/arts/pic1.png" alt="she is the painkiller..." class="center-img">
+<figcaption>She is the painkiller....</figcaption>
+</figure>
+</div>
+<div class="slide" id="slide-2"> 
+<figure>
+<img src="imgs/arts/pic2.png" alt="it's helloween... tonight!"class="center-img">
+<figcaption>It's Helloween... Tonight!</figcaption>
+</figure>
+</div>
+</div>
+<nav class="carousel-nav">
+  <a href="#slide-1">1</a>
+  <a href="#slide-2">2</a>
+</nav>
+</div>    
+<h2>Photos</h2>
+<p> TO BE IMPLEMENTED</p>
+<h2>Music</h2>
+<p> SUBJECT TO CHANGE</p>
+<h3>Demos</h3>
+<audio controls>
+<source src="aud/IIIV.mp3">
+</audio>
+<audio controls>
+<source src="aud/VII.mp3">
+</audio>
+<audio controls>
+<source src="aud/pumpkin_killa_.mp3">
+</audio>
+<h3>Game OSTs:</h3>
+<audio controls loop>
+<source src="aud/mid.mp3">
+</audio>
+<audio controls loop> 
+<source src="aud/shop.mp3">
+</audio>
+<audio controls loop> 
+<source src="aud/sleep.mp3">
+</audio>
+
+</body>
+
+<footer>
+<p>@noisyfocks 2026</p>
+</footer>
+
 </html>

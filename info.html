@@ -1,64 +1,69 @@
-<!doctype html>
 <html>
 <style>
-           @font-face {
+@font-face {
             font-family: 'VHS';
-            src: url(imgs/VCR_OSD_MONO_1.001.ttf); format:('ttf');
+            src: url(imgs/utillity/VCR_OSD_MONO_1.001.ttf); format:('ttf');
             font-weight: normal;
            }
-           
-           :root {
+@font-face {
+           font-family: 'VHS-ru';
+            src: url(imgs/utillity/vcr_osd_mono-rus.ttf); format:('ttf');
+            font-weight: normal;
+            }
+:root {
                --bg-color: #000000;
-               --text-color: whitesmoke;
-               --link-color: #a0a0ff;
+               --text-color: #ffffff;
+               --link-color: #f87326;
                --border-color: #333333;
            }
-           
-            body{
+body{
                 background-color: var(--bg-color);
-                margin: 0;
-                padding: 100px;
-                min-height: 50vh;
+                padding: 0;
+                min-height: 50px;
             }
-            
-            img{
-                width: 800px;
-                text-align: center;
+.logo{
+                width: 300px;
+                margin-left: auto;
+                margin-right: auto;
+                padding-top: 5px;
+            }
+img{
+                width: 500px;
                 margin-left: auto;
                 margin-right: auto;
             }
-            img.center-img{
-                display: block;
+.backimg{
+                width: 50px;
                 margin-left: auto;
                 margin-right: auto;
+                padding-bottom: 50px;
             }
-            
-            p{
+p{
                 font-weight: lighter;
                 font-size: 30px;
                 text-align: center;
-                font-family: 'VHS', monospace;
+                font-family: 'VHS','VHS-ru', monospace;
                 color: var(--text-color);
             }
-            .info{
+.info{
                 font-weight: lighter;
-                font-size: 35px;
+                font-size: 30px;
                 text-align: center;
-                font-family: 'VHS', monospace;
+                font-family: 'VHS', 'VHS-ru', monospace;
                 color: var(--text-color);
             }
-            
-            h1{
+h1{
                 text-align: center;
-                font-family: 'VHS', monospace;
+                font-family: 'VHS','VHS-ru', monospace;
                 font-size: 70px;
                 color: var(--text-color);
                 margin-top: 10px;
-                margin-bottom: 5x;
+                margin-bottom: 10x;
+                border-bottom: none
             }
-            footer {
+footer {
                 text-align: center;
-                margin-top: 10px;
+                margin-top: auto;
                 padding-top: 10px;
                 border-top: 3px solid var(--border-color);
                 font-family: 'VHS', monospace;
@@ -66,56 +71,125 @@
                 color: var(--text-color);
                 opacity: 0.8;
             }
-            a {
+a {
                 color: var(--link-color);
                 text-decoration: none;
             }
-            .backimg{
-                width: 100px;
-                text-align: right;
-                margin-left: auto;
-                margin-right: auto;
+.lang-checkbox {
+            display: none;
             }
-        </style>
-    
-    <head>
-        <title>Noisyfocks's info</title>
-    </head>
-    
-    <a href="index.html">
-    <img src="imgs/arrow.png" alt="Go to Main Page" class="backimg">
-    </a>
-    
-    <body>
-        <img src="imgs/logo.png" class="center-img">
-    
-    <h1>Info</h1>
-    
-    <p class="info">
+.lang-switch {
+            display: inline-flex;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #444444;
+            border-radius: 0px;
+            padding: 4px;
+            cursor: pointer;
+            user-select: none;
+            z-index: 1000
+            }
+.lang-option {
+            padding: 6px 14px;
+            font-family: 'VHS', monospace;
+            font-size: 14px;
+            z-index: 1;
+            transition: color 0.3s;
+            }
+.lang-switch::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: #f87326;
+            border-radius: 0px;
+            transition: transform 0.1s ease;
+            }
+.content-ru {
+            display: none;
+            }
+.lang-option:first-child {
+            color: #ffffff;
+            }
+.lang-checkbox:checked + .lang-switch::before {
+            transform: translateX(100%);
+            }
+.lang-checkbox:checked + .lang-switch .lang-option:first-child {
+            color: #000000;
+            }
+.lang-checkbox:checked + .lang-switch .lang-option:last-child {
+            color: #ffffff;
+            }
+.lang-checkbox:checked ~ .content-en {
+            display: none;
+            }
+.lang-checkbox:checked ~ .content-ru {
+            display: block;
+            }
+</style>
+
+<head>
+    <title>Noisyfocks's Info</title>
+    <a href="index.html"><img src="imgs/utillity/arrow.png" alt="Go to Main Page" class="backimg"></a>
+    <img src="imgs/utillity/logo.png" class="logo">
+</head>
+
+<body>
+<div class="lang-wrapper">
+<input type="checkbox" id="lang-toggle" class="lang-checkbox">
+<label for="lang-toggle" class="lang-switch">
+<span class="lang-option">EN</span>
+<span class="lang-option">RU</span>
+</label>
+<div class="content-en">
+<h1>Info</h1>
+<p class="info">
         Artist/Musician/Shitposter from Dudinka, Siberia. 19, he/him.
-    </p> 
-        
-    <p class="info">
+</p> 
+<p class="info">
         I was born in a forgotten city where winter lasts three-quarters of the year. 
         Alcohol is no escape from the cold; here, non-drinkers go crazy. 
         Currentry a student in Tomsk Pedagogic Institute, Translation and Translation Studies (Chinese-English) 
-    </p>
-    
-    <p class="info">I make music, art, designs and fan book translations</p>
-    
-    <hr>
-    
-    <h1>Links</h1>
-        
-    <p>GDrive Folder with <a href="https://drive.google.com/drive/folders/1w-jGXK1Fuu6ghP87USxNWz2cS0EHPsCH?usp=drive_link"> Music Demos </p>
-    <p><a href="https://x.com/noisyfocks">Twitter</a> for Art and Discuss </a></p>
-    <p><a href="https://www.twitch.tv/noisyfocks">Twitch Channel</a> for Streams</a></p>
-    <p><a href="https://t.me/noisyfocks_den">Telegram Channel</a> for Updates</a> (rus)</p>
-    <p><a href="https://discord.gg/a93nPRFYVu">Discord Server</a> for Hangouts</a></p>
-    
-    </body>
-    
-    <footer>
-        <p>@noisyfocks 2026</p>
-     </footer>
+</p>
+<h1>Links</h1>
+<p>GDrive Folder with <a href="https://drive.google.com/drive/folders/1w-jGXK1Fuu6ghP87USxNWz2cS0EHPsCH?usp=drive_link"> Music Demos </p>
+<p><a href="https://x.com/noisyfocks">Twitter</a> for Art and Discuss </a></p>
+<p><a href="https://www.twitch.tv/noisyfocks">Twitch Channel</a> for Streams</a></p>
+<p><a href="https://t.me/noisyfocks_den">Telegram Channel</a> for Updates</a> (rus)</p>
+<p><a href="https://discord.gg/a93nPRFYVu">Discord Server</a> for Hangouts</a></p>
+</div>
+<div class="content-ru">
+<h1>Инфо обо Мне</h1>
+<p class="info-ru" class="p-ru">
+        Художник/Музкант/Щитпостер из Дудики, Сибирь. 19, Он/Его.
+</p> 
+<p class="info">
+    Вылупился в забытом городке где зимы длятся три-четверти года. 
+    Алкоголь -- не поможет убежать от холода; здесь, непьющие люди сходят с ума. 
+    Сейчас являюсь студентом в Томском Педагогическом Институте, на кафедре Перевода и Переводоведения (Китайско-Ангийский) 
+</p>
+<h1>Ссылки</h1>  
+<p class="info">
+    Папка на GДиске с <a href="https://drive.google.com/drive/folders/1w-jGXK1Fuu6ghP87USxNWz2cS0EHPsCH?usp=drive_link"> Демками Музыки </p>
+<p class="info"> 
+<a href="https://x.com/noisyfocks">Twitter</a> для Артов и Обсуждения </a>
+</p>
+<p class="info"> 
+<a href="https://www.twitch.tv/noisyfocks">Twitch Канал</a> для Стримов</a>
+</p>
+<p class="info"> 
+<a href="https://t.me/noisyfocks_den">Telegram Канал</a> для Контента</a> (РУС)
+</p>
+<p class="info"> 
+<a href="https://discord.gg/a93nPRFYVu">Discord Сервер</a> для Болтовни </a>
+</p>
+</div>
+
+<footer>
+    <p>@noisyfocks 2026</p>
+</footer>
+
 </html>
